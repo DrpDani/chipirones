@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf6f0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nosotros">
+  <title>Nuestra pequeña historia</title>
+  <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fuentes/parisienne-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Avisa de forma amable si al editar algún archivo de /contenido se rompe algo -->
+  <script>
+    window.__erroresContenido = [];
+    window.addEventListener('error', function (e) {
+      var f = (e.filename || '');
+      if (f.indexOf('/contenido/') !== -1) {
+        window.__erroresContenido.push({ archivo: f.split('/contenido/')[1], linea: e.lineno, msg: e.message });
+      }
+    });
+  </script>
+</head>
+<body>
+
+  <!-- Aviso de error de edición (solo aparece si hay un fallo en /contenido) -->
+  <div id="aviso-error" class="aviso-error" hidden></div>
+
+  <!-- Barra del modo prueba (solo si opciones.modoPrueba = true) -->
+  <div id="barra-prueba" class="barra-prueba" hidden></div>
+
+  <!-- ================= PANTALLA DE BIENVENIDA ================= -->
+  <section id="bienvenida" class="bienvenida" aria-label="Bienvenida">
+    <div class="bienvenida-fondo" aria-hidden="true"></div>
+
+    <!-- Regalo (solo la primera vez) -->
+    <div id="regalo" class="regalo" hidden>
+      <p class="regalo-aviso">Tienes un regalo</p>
+      <button id="regalo-caja" class="regalo-caja" aria-label="Abrir el regalo">
+        <span class="caja-tapa"><span class="caja-lazo"></span></span>
+        <span class="caja-cuerpo"></span>
+      </button>
+      <p class="regalo-pista">Tócalo para abrirlo</p>
+    </div>
+
+    <!-- Mensaje de bienvenida -->
+    <div id="bienvenida-contenido" class="bienvenida-contenido" hidden>
+      <p class="bienvenida-sobre" id="bienvenida-sobre"></p>
+      <h1 class="bienvenida-nombres" id="bienvenida-nombres"></h1>
+      <div class="adorno" aria-hidden="true"><span></span><i>♥</i><span></span></div>
+      <h2 class="bienvenida-titulo" id="bienvenida-titulo"></h2>
+      <p class="bienvenida-texto" id="bienvenida-texto"></p>
+      <button id="boton-entrar" class="boton-principal">
+        <span id="boton-entrar-texto"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="bienvenida-novedad" id="bienvenida-novedad" hidden></p>
+    </div>
+  </section>
+
+  <!-- ================= APLICACIÓN ================= -->
+  <div id="app" class="app" hidden>
+
+    <header class="cabecera">
+      <button class="monograma" id="monograma" aria-label="Nuestros nombres"></button>
+      <button class="boton-musica" id="boton-musica" aria-label="Activar música" aria-pressed="false">
+        <span class="musica-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        </span>
+        <span class="musica-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <main id="vistas">
+
+      <!-- INICIO -->
+      <section class="vista" data-vista="inicio" aria-labelledby="t-inicio">
+        <h2 class="sr-only" id="t-inicio">Inicio</h2>
+        <div class="contador tarjeta" id="contador"></div>
+        <div class="accesos" id="accesos"></div>
+      </section>
+
+      <!-- CARTAS -->
+      <section class="vista" data-vista="cartas" aria-labelledby="t-cartas">
+        <header class="vista-cabecera">
+          <p class="vista-ante">Una cada día</p>
+          <h2 id="t-cartas">Cartas</h2>
+        </header>
+        <div id="cartas-hoy" class="cartas-hoy"></div>
+        <div id="cartas-archivo" class="cartas-archivo"></div>
+      </section>
+
+      <!-- HISTORIA -->
+      <section class="vista" data-vista="historia" aria-labelledby="t-historia">
+        <header class="vista-cabecera">
+          <p class="vista-ante">Desde el principio</p>
+          <h2 id="t-historia">Nuestra historia</h2>
+        </header>
+        <ol class="linea-tiempo" id="linea-tiempo"></ol>
+      </section>
+
+      <!-- ÁLBUM -->
+      <section class="vista" data-vista="album" aria-labelledby="t-album">
+        <header class="vista-cabecera">
+          <p class="vista-ante">Recuerdos revelados</p>
+          <h2 id="t-album">Nuestro álbum</h2>
+          <button class="estrella-oculta" id="estrella-oculta" aria-label="Una estrella">★</button>
+        </header>
+        <div class="album" id="album"></div>
+      </section>
+
+      <!-- JUEGOS -->
+      <section class="vista" data-vista="juegos" aria-labelledby="t-juegos">
+        <header class="vista-cabecera">
+          <p class="vista-ante">Para jugar juntos</p>
+          <h2 id="t-juegos">Minijuegos</h2>
+        </header>
+        <div class="selector-juego" role="tablist" id="selector-juego">
+          <button role="tab" data-juego="cuestionario" aria-selected="true">Cuestionario</button>
+          <button role="tab" data-juego="memoria" aria-selected="false">Memoria</button>
+          <button role="tab" data-juego="puzle" aria-selected="false">Puzle</button>
+        </div>
+        <div class="juego tarjeta" id="juego-cuestionario" data-panel="cuestionario"></div>
+        <div class="juego tarjeta" id="juego-memoria" data-panel="memoria" hidden></div>
+        <div class="juego tarjeta" id="juego-puzle" data-panel="puzle" hidden></div>
+      </section>
+
+      <!-- SORPRESAS -->
+      <section class="vista" data-vista="sorpresas" aria-labelledby="t-sorpresas">
+        <header class="vista-cabecera">
+          <p class="vista-ante">Cada cosa a su tiempo</p>
+          <h2 id="t-sorpresas">Sorpresas</h2>
+        </header>
+        <div class="sorpresas" id="sorpresas"></div>
+      </section>
+
+      <footer class="pie">
+        <button class="pie-corazon" id="pie-corazon" aria-label="Corazón">♥</button>
+        <p id="pie-texto"></p>
+        <p class="pie-secretos" id="pie-secretos"></p>
+      </footer>
+    </main>
+
+    <!-- Navegación inferior -->
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-ir="inicio">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        <span>Inicio</span></a>
+      <a href="#cartas" data-ir="cartas">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>
+        <span>Cartas</span><i class="nav-punto" id="nav-punto-cartas" hidden></i></a>
+      <a href="#historia" data-ir="historia">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="16" r="2"/><path d="M14 7h5M5 16h5"/></svg>
+        <span>Historia</span></a>
+      <a href="#album" data-ir="album">
+        <svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><rect x="6.5" y="6" width="11" height="9.5"/></svg>
+        <span>Álbum</span></a>
+      <a href="#juegos" data-ir="juegos">
+        <svg viewBox="0 0 24 24"><path d="M9 4h6v3.5a2 2 0 1 0 0 3V14h-3.5a2 2 0 1 1-3 0H5V8h3.5a2 2 0 1 0 0-3"/><path d="M15 14v6H9"/></svg>
+        <span>Juegos</span></a>
+      <a href="#sorpresas" data-ir="sorpresas">
+        <svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18v-3H3zM12 6v14M12 6c-1-3-5-3.5-5-1.5S10 6 12 6zm0 0c1-3 5-3.5 5-1.5S14 6 12 6z"/></svg>
+        <span>Sorpresas</span><i class="nav-punto" id="nav-punto-sorpresas" hidden></i></a>
+    </nav>
+  </div>
+
+  <!-- Capas flotantes -->
+  <div id="capa-modal" class="capa" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="corazones" class="corazones-capa" aria-hidden="true"></div>
+  <audio id="audio" preload="none"></audio>
+
+  <!-- 1) CONTENIDO PERSONALIZADO (edita estos archivos) -->
+  <script src="contenido/config.js"></script>
+  <script src="contenido/cartas.js"></script>
+  <script src="contenido/historia.js"></script>
+  <script src="contenido/galeria.js"></script>
+  <script src="contenido/juegos.js"></script>
+  <script src="contenido/sorpresas.js"></script>
+
+  <!-- 2) LÓGICA (no hace falta tocarla) -->
+  <script src="js/utilidades.js"></script>
+  <script src="js/cartas.js"></script>
+  <script src="js/historia.js"></script>
+  <script src="js/album.js"></script>
+  <script src="js/juegos.js"></script>
+  <script src="js/sorpresas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
