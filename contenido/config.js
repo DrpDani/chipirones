@@ -20,7 +20,7 @@ const CONFIG = {
 
   /* ---------- Fechas importantes ---------- */
   // Momento exacto en que empezasteis (para el contador en tiempo real)
-  inicioRelacion: "2025-01-22 21:30",
+  inicioRelacion: "2026-01-22 21:30",
 
   // Día en que le entregas el regalo: ese día se desbloquea la carta nº 1,
   // al día siguiente la nº 2, y así sucesivamente (a las 00:00 de Canarias).
